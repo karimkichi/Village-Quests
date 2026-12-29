@@ -1,0 +1,26 @@
+[mod]
+id = "village_quests"
+version = "0.1.0"
+priority = 100
+
+[compatibility]
+horizon_revision = "a397caeaceaf33013856fcc42e439022effa5edb"
+
+[[module]]
+id = "quest-runtime"
+file = "crates/horizon-client/src/game/native_hooks/base.rs"
+name = "village_quests_runtime"
+source = "runtime.rs"
+
+[[injection]]
+id = "villager-click"
+kind = "HEAD"
+target = "horizon_client::game::native_hooks::base::Game<'_>::native_entity_interact"
+helper = "click.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+  { name = "main_hand", ty = "bool", value = "hand == Hand::Main" },
+  { name = "entity", ty = "i32", value = "entity" },
+  { name = "kind", ty = "&str", value = "kind" },
+  { name = "result", ty = "&mut Option<mod_api::InteractionResult>", value = "&mut *result" },
+]
